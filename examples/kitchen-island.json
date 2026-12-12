@@ -1,0 +1,94 @@
+{
+  "name": "Kitchen with Tight Island Work Aisle (14' x 13')",
+  "width": 4.2672,
+  "depth": 3.9624,
+  "height": 2.7432,
+  "openings": [
+    {
+      "id": "entry-door",
+      "type": "door",
+      "wall": 2,
+      "offset": 0.1524,
+      "width": 0.9144,
+      "height": 2.032
+    },
+    {
+      "id": "sink-window",
+      "type": "window",
+      "wall": 0,
+      "offset": 1.524,
+      "width": 1.2192,
+      "height": 1.2192,
+      "sill": 0.9144
+    }
+  ],
+  "furniture": [
+    {
+      "id": "fridge-1",
+      "type": "fridge",
+      "name": "Refrigerator",
+      "x": 0.4267,
+      "z": 0.3658,
+      "width": 0.75,
+      "depth": 0.70,
+      "height": 1.85,
+      "rotation": 0
+    },
+    {
+      "id": "sink-1",
+      "type": "kitchen_sink",
+      "name": "Sink Base",
+      "x": 1.463,
+      "z": 0.3353,
+      "width": 1.20,
+      "depth": 0.62,
+      "height": 0.92,
+      "rotation": 0
+    },
+    {
+      "id": "counter-1",
+      "type": "kitchen_counter",
+      "name": "Prep Counter",
+      "x": 2.7127,
+      "z": 0.3353,
+      "width": 1.2192,
+      "depth": 0.62,
+      "height": 0.92,
+      "rotation": 0
+    },
+    {
+      "id": "stove-1",
+      "type": "stove",
+      "name": "Range Cooker",
+      "x": 3.7795,
+      "z": 0.3353,
+      "width": 0.76,
+      "depth": 0.64,
+      "height": 0.92,
+      "rotation": 0
+    },
+    {
+      "id": "island-1",
+      "type": "kitchen_island",
+      "name": "Center Island",
+      "x": 2.225,
+      "z": 2.00,
+      "width": 1.90,
+      "depth": 0.95,
+      "height": 0.92,
+      "rotation": 0
+    },
+    {
+      "id": "pendant-1",
+      "type": "pendant",
+      "name": "Island Pendant",
+      "x": 2.225,
+      "z": 2.00,
+      "width": 0.45,
+      "depth": 0.45,
+      "height": 0.35,
+      "elevation": 1.9,
+      "rotation": 0
+    }
+  ]
+}

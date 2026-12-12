@@ -1,0 +1,93 @@
+{
+  "name": "Open Living & Dining Room (20' x 16')",
+  "width": 6.096,
+  "depth": 4.8768,
+  "height": 2.7432,
+  "openings": [
+    {
+      "id": "entry-door",
+      "type": "door",
+      "wall": 2,
+      "offset": 0.3048,
+      "width": 0.9144,
+      "height": 2.032
+    },
+    {
+      "id": "north-window",
+      "type": "window",
+      "wall": 0,
+      "offset": 0.6096,
+      "width": 1.8288,
+      "height": 1.2192,
+      "sill": 0.9144
+    }
+  ],
+  "furniture": [
+    {
+      "id": "sofa-1",
+      "type": "sofa",
+      "name": "Main Sofa",
+      "x": 2.0726,
+      "z": 0.5182,
+      "width": 2.20,
+      "depth": 0.95,
+      "height": 0.82,
+      "rotation": 0
+    },
+    {
+      "id": "coffee-table-1",
+      "type": "coffee_table",
+      "name": "Coffee Table",
+      "x": 2.0726,
+      "z": 1.7069,
+      "width": 1.10,
+      "depth": 0.60,
+      "height": 0.40,
+      "rotation": 0
+    },
+    {
+      "id": "area-rug-1",
+      "type": "rug",
+      "name": "Living Rug",
+      "x": 2.0726,
+      "z": 1.463,
+      "width": 2.40,
+      "depth": 1.70,
+      "height": 0.015,
+      "rotation": 0
+    },
+    {
+      "id": "dining-table-1",
+      "type": "round_table",
+      "name": "Round Dining Table",
+      "x": 4.6634,
+      "z": 3.048,
+      "width": 1.20,
+      "depth": 1.20,
+      "height": 0.75,
+      "rotation": 0
+    },
+    {
+      "id": "chair-1",
+      "type": "chair",
+      "name": "Dining Chair N",
+      "x": 4.6634,
+      "z": 2.1336,
+      "width": 0.48,
+      "depth": 0.52,
+      "height": 0.85,
+      "rotation": 180
+    },
+    {
+      "id": "chair-2",
+      "type": "chair",
+      "name": "Dining Chair S",
+      "x": 4.6634,
+      "z": 3.9624,
+      "width": 0.48,
+      "depth": 0.52,
+      "height": 0.85,
+      "rotation": 0
+    }
+  ]
+}

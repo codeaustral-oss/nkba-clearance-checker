@@ -1,0 +1,50 @@
+{
+  "name": "nkba-clearance-checker",
+  "version": "1.0.0",
+  "description": "Zero-dependency 2D convex-footprint NKBA/AIA room clearance & spatial ergonomics checker with shortest-witness geometry and CLI.",
+  "license": "MIT",
+  "type": "module",
+  "author": "CodeAustral LLC <hello@roomrenovation.ai> (https://roomrenovation.ai)",
+  "homepage": "https://roomrenovation.ai/3d-room-planner/",
+  "repository": "https://github.com/codeaustral-oss/nkba-clearance-checker",
+  "bugs": "https://github.com/codeaustral-oss/nkba-clearance-checker/issues",
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "nkba-clearance-checker": "./bin/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "types/",
+    "bin/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "nkba",
+    "aia",
+    "interior-design",
+    "floor-plan",
+    "spatial-geometry",
+    "ergonomics",
+    "clearance",
+    "architecture",
+    "kitchen-design",
+    "room-planner",
+    "roomplan",
+    "lidar"
+  ]
+}
