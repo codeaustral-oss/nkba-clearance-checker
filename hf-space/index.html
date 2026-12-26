@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NKBA &amp; AIA Spatial Clearance Checker · RoomRenovation.ai</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112644;--blue:#194cdc;--line:#ccd7e5;--muted:#50637a;--red:#bb2c36;--green:#007354}
+body{margin:0;color:var(--ink);background:#f0f4f9;font:15px/1.45 system-ui,sans-serif}
+header{background:var(--ink);color:white}
+main,nav,footer{width:min(1180px,94%);margin:auto}
+nav,footer,.row,.legend,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{padding:17px 0}
+a{color:inherit;text-underline-offset:4px}
+nav a,footer a{font-size:14px;text-decoration:none}
+a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:650}
+nav span,footer span{display:flex;gap:22px}
+h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.045em;line-height:1.15}
+h2{font-size:19px;margin:0;letter-spacing:-.02em}
+p{margin:6px 0;color:var(--muted)}
+.intro{padding:26px 0 20px}
+small,.key,th,.legend,output,td:last-child{font:600 12px/1.5 ui-monospace,monospace}
+.key,th{letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.intro .key{color:var(--blue);margin-bottom:6px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
+section,aside{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.block,details{padding:19px 21px}
+.block+*,details,.legend{border-top:1px solid var(--line)}
+.sheet{background-color:#fbfdff;background-image:linear-gradient(#dae5f370 1px,transparent 1px),linear-gradient(90deg,#dae5f370 1px,transparent 1px);background-size:21px 21px}
+#plan{display:block;width:100%;height:clamp(390px,55vh,585px);font-family:ui-monospace,monospace}
+#plan [data-move]{cursor:ns-resize;touch-action:none}
+#plan text{pointer-events:none}
+.legend{background:white;justify-content:center;gap:20px;padding:13px;color:var(--muted)}
+.legend b:before{content:"";display:inline-block;width:22px;border-top:2px dashed;vertical-align:middle;margin-right:7px}
+.bad{color:var(--red)}.good{color:var(--green)}
+button,select{color:var(--ink);background:white;border:1px solid #a9bad1;border-radius:5px;font:inherit;padding:8px;cursor:pointer}
+button{font-size:13px;font-weight:600;color:var(--blue)}
+button:hover{background:#eff4ff}
+select{margin-top:10px;width:100%;font-size:14px}
+.stats{justify-content:flex-start;gap:22px}
+#score{display:grid;place-content:center;width:104px;height:104px;border-radius:50%;background:radial-gradient(closest-side,white 88%,transparent 90%),conic-gradient(currentColor var(--score),#e6edf6 0);text-align:center}
+#score strong{font-size:36px;line-height:1.05;letter-spacing:-.05em}
+#counts{display:grid;gap:4px;font-variant-numeric:tabular-nums}
+#counts b{display:inline-block;width:26px}
+output{font-size:16px;color:var(--blue)}
+input{width:100%;accent-color:var(--blue);cursor:pointer;margin:16px 0 8px}
+aside p,footer{font-size:13px}
+summary{cursor:pointer;font-weight:650}
+textarea{width:100%;resize:vertical;min-height:270px;background:#f7faff;color:var(--ink);border:1px solid var(--line);padding:10px;font:13px/1.5 monospace}
+#invalid{overflow-wrap:anywhere}
+.report{margin-top:16px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th{padding:12px 20px;border-top:1px solid var(--line)}
+th{background:#f6f9fc}
+td{white-space:nowrap}
+td small{display:block;color:var(--muted)}
+footer{color:var(--muted)}
+@media(max-width:850px){
+.workspace{grid-template-columns:minmax(0,1fr)}
+aside{display:grid;grid-template-columns:1fr 1fr}
+details{grid-column:1/-1}
+.stats{grid-row:span 2;flex-direction:column;justify-content:center}
+#plan{height:min(96vw,490px)}
+}
+@media(max-width:610px){
+aside{display:block}
+.block,details{padding:13px}
+.stats{flex-direction:row;justify-content:space-between}
+#score{width:82px;height:82px}
+.legend{gap:10px;font-size:11px}
+nav span{gap:15px}
+.intro{padding:16px 0}
+}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="https://roomrenovation.ai/tools/nkba-clearance-checker/" target="_blank" rel="noopener">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M12 26H2V2h24v24h-7M12 2v11H2m24 4h-8"/><path stroke="#84baff" d="M12 26v-7a7 7 0 0 1 7 7"/></svg>
+RoomRenovation.ai</a>
+<span><a href="https://roomrenovation.ai/standards/" target="_blank" rel="noopener">Standards ↗</a>
+<a href="https://github.com/codeaustral-oss/nkba-clearance-checker" target="_blank" rel="noopener">GitHub ↗</a></span>
+</nav></header>
+<main>
+<div class="intro"><div class="key">NKBA / AIA &nbsp; · &nbsp; Residential planning</div>
+<h1>Spatial clearance checker</h1></div>
+<div class="workspace">
+<section class="sheet" aria-label="Floor plan">
+<svg id="plan" role="img" aria-label="Floor plan with clearance dimensions"></svg>
+<div class="legend"><b class="bad">Below standard</b><b class="good">Pass</b><b style="color:var(--blue)">Clearance halo</b></div>
+</section>
+<aside>
+<div class="block">
+<div class="row"><label class="key" for="preset">Room preset</label><button id="reset">↺ Reset</button></div>
+<select id="preset">
+<option>Kitchen Island · 14 × 13 ft</option>
+<option>Open Living &amp; Dining · 20 × 16 ft</option>
+<option>Primary Bedroom · 14 × 12 ft</option>
+</select>
+</div>
+<div class="block stats" aria-live="polite">
+<div id="score"><strong id="number"></strong><small> / 100</small></div>
+<div><div class="key">Clearance score</div><div id="counts"></div></div>
+</div>
+<div class="block" id="adjust">
+<div class="row"><label for="slider" id="measure"></label><output id="value" for="slider"></output></div>
+<input type="range" id="slider" step="1">
+<div class="row"><small id="range"></small><button id="target"></button></div>
+<p id="hint"></p>
+</div>
+<details><summary>Edit RoomSpec JSON</summary>
+<p>Use metres and degrees. Changes stay in this browser.</p>
+<textarea id="editor" spellcheck="false" aria-label="RoomSpec JSON"></textarea>
+<p class="bad" role="alert" id="invalid"></p>
+</details>
+</aside>
+</div>
+<section class="report">
+<div class="block row"><h2>Clearance issues</h2><small id="summary"></small></div>
+<div class="scroll"><table><thead><tr><th>Status</th><th>Rule / pair</th><th>Measured</th><th>Required</th><th>Witness (x, z) m</th></tr></thead><tbody id="issues"></tbody></table></div>
+</section>
+</main>
+<footer>© 2026 CodeAustral LLC · Planning guidance only
+<span><a href="https://roomrenovation.ai/tools/nkba-clearance-checker/" target="_blank" rel="noopener">Web tool</a>
+<a href="https://roomrenovation.ai/standards/" target="_blank" rel="noopener">Standards</a>
+<a href="https://github.com/codeaustral-oss/nkba-clearance-checker" target="_blank" rel="noopener">Source</a></span></footer>
+<script type="application/json" id="rooms">
+[
+  {
+    "name": "Kitchen with Tight Island Work Aisle (14' x 13')",
+    "width": 4.2672,
+    "depth": 3.9624,
+    "height": 2.7432,
+    "openings": [
+      {
+        "id": "entry-door",
+        "type": "door",
+        "wall": 2,
+        "offset": 0.1524,
+        "width": 0.9144,
+        "height": 2.032
+      },
+      {
+        "id": "sink-window",
+        "type": "window",
+        "wall": 0,
+        "offset": 1.524,
+        "width": 1.2192,
+        "height": 1.2192,
+        "sill": 0.9144
+      }
+    ],
+    "furniture": [
+      {
+        "id": "fridge-1",
+        "type": "fridge",
+        "name": "Refrigerator",
+        "x": 0.4267,
+        "z": 0.3658,
+        "width": 0.75,
+        "depth": 0.7,
+        "height": 1.85,
+        "rotation": 0
+      },
+      {
+        "id": "sink-1",
+        "type": "kitchen_sink",
+        "name": "Sink Base",
+        "x": 1.463,
+        "z": 0.3353,
+        "width": 1.2,
+        "depth": 0.62,
+        "height": 0.92,
+        "rotation": 0
+      },
+      {
+        "id": "counter-1",
+        "type": "kitchen_counter",
+        "name": "Prep Counter",
+        "x": 2.7127,
+        "z": 0.3353,
+        "width": 1.2192,
+        "depth": 0.62,
+        "height": 0.92,
+        "rotation": 0
+      },
+      {
+        "id": "stove-1",
+        "type": "stove",
+        "name": "Range Cooker",
+        "x": 3.7795,
+        "z": 0.3353,
+        "width": 0.76,
+        "depth": 0.64,
+        "height": 0.92,
+        "rotation": 0
+      },
+      {
+        "id": "island-1",
+        "type": "kitchen_island",
+        "name": "Center Island",
+        "x": 2.225,
+        "z": 2,
+        "width": 1.9,
+        "depth": 0.95,
+        "height": 0.92,
+        "rotation": 0
+      },
+      {
+        "id": "pendant-1",
+        "type": "pendant",
+        "name": "Island Pendant",
+        "x": 2.225,
+        "z": 2,
+        "width": 0.45,
+        "depth": 0.45,
+        "height": 0.35,
+        "elevation": 1.9,
+        "rotation": 0
+      }
+    ]
+  },
+  {
+    "name": "Open Living & Dining Room (20' x 16')",
+    "width": 6.096,
+    "depth": 4.8768,
+    "height": 2.7432,
+    "openings": [
+      {
+        "id": "entry-door",
+        "type": "door",
+        "wall": 2,
+        "offset": 0.3048,
+        "width": 0.9144,
+        "height": 2.032
+      },
+      {
+        "id": "north-window",
+        "type": "window",
+        "wall": 0,
+        "offset": 0.6096,
+        "width": 1.8288,
+        "height": 1.2192,
+        "sill": 0.9144
+      }
+    ],
+    "furniture": [
+      {
+        "id": "sofa-1",
+        "type": "sofa",
+        "name": "Main Sofa",
+        "x": 2.0726,
+        "z": 0.5182,
+        "width": 2.2,
+        "depth": 0.95,
+        "height": 0.82,
+        "rotation": 0
+      },
+      {
+        "id": "coffee-table-1",
+        "type": "coffee_table",
+        "name": "Coffee Table",
+        "x": 2.0726,
+        "z": 1.7069,
+        "width": 1.1,
+        "depth": 0.6,
+        "height": 0.4,
+        "rotation": 0
+      },
+      {
+        "id": "area-rug-1",
+        "type": "rug",
+        "name": "Living Rug",
+        "x": 2.0726,
+        "z": 1.463,
+        "width": 2.4,
+        "depth": 1.7,
+        "height": 0.015,
+        "rotation": 0
+      },
+      {
+        "id": "dining-table-1",
+        "type": "round_table",
+        "name": "Round Dining Table",
+        "x": 4.6634,
+        "z": 3.048,
+        "width": 1.2,
+        "depth": 1.2,
+        "height": 0.75,
+        "rotation": 0
+      },
+      {
+        "id": "chair-1",
+        "type": "chair",
+        "name": "Dining Chair N",
+        "x": 4.6634,
+        "z": 2.1336,
+        "width": 0.48,
+        "depth": 0.52,
+        "height": 0.85,
+        "rotation": 180
+      },
+      {
+        "id": "chair-2",
+        "type": "chair",
+        "name": "Dining Chair S",
+        "x": 4.6634,
+        "z": 3.9624,
+        "width": 0.48,
+        "depth": 0.52,
+        "height": 0.85,
+        "rotation": 0
+      }
+    ]
+  },
+  {
+    "name": "Primary Bedroom with Tight Foot Walkway (14' x 12')",
+    "width": 4.2672,
+    "depth": 3.6576,
+    "height": 2.7432,
+    "openings": [
+      {
+        "id": "bedroom-door",
+        "type": "door",
+        "wall": 2,
+        "offset": 0.3048,
+        "width": 0.9144,
+        "height": 2.032
+      },
+      {
+        "id": "east-window",
+        "type": "window",
+        "wall": 1,
+        "offset": 1.0668,
+        "width": 1.524,
+        "height": 1.2192,
+        "sill": 0.9144
+      }
+    ],
+    "furniture": [
+      {
+        "id": "bed-1",
+        "type": "bed",
+        "name": "Queen Bed",
+        "x": 2.1336,
+        "z": 1.08,
+        "width": 1.6,
+        "depth": 2.05,
+        "height": 1,
+        "rotation": 0
+      },
+      {
+        "id": "dresser-1",
+        "type": "dresser",
+        "name": "Dresser",
+        "x": 2.95,
+        "z": 3.15,
+        "width": 1.2,
+        "depth": 0.48,
+        "height": 0.82,
+        "rotation": 180
+      },
+      {
+        "id": "bedroom-rug-1",
+        "type": "rug",
+        "name": "Wool Rug",
+        "x": 2.1336,
+        "z": 1.85,
+        "width": 2.4,
+        "depth": 1.7,
+        "height": 0.015,
+        "rotation": 0
+      }
+    ]
+  }
+]
+</script>
+<script type="module">
+import { evaluateRoomErgonomics, roomOutline, wallPath, wallPoint, wallPathLength,
+  corners, nearest, gaps, THRESHOLDS as limits, M_PER_IN, M_PER_FT, formatInches } from './nkba-engine.mjs';
+
+const el = id => document.getElementById(id);
+const rooms = JSON.parse(el('rooms').textContent);
+const preset = el('preset'), editor = el('editor'), plan = el('plan'), slider = el('slider');
+const red = '#bb2c36', green = '#007354', blue = '#194cdc', ink = '#112644';
+const length = m => formatInches(m) + ' / ' + m.toFixed(3) + ' m';
+const point = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+const positive = n => Number.isFinite(n) && n > 0;
+let room, control, drag;
+
+function validate(spec) {
+  const ids = new Set();
+  function identify(item) {
+    if (!item || typeof item.id !== 'string' || !item.id.trim() || ids.has(item.id))
+      throw Error('Every item, opening and wall needs a unique string id.');
+    ids.add(item.id);
+  }
+  if (spec.plan) {
+    if (!Array.isArray(spec.plan.walls) || spec.plan.walls.length < 3) throw Error('Provide at least three walls.');
+    for (const wall of spec.plan.walls) {
+      const sweep = wall.assembly?.sweep ?? 0;
+      if (!point(wall.start) || !point(wall.end) || !Number.isFinite(sweep) ||
+          Math.abs(sweep) >= 360 || !positive(wallPathLength(wall))) throw Error('Check wall endpoints and sweep.');
+    }
+  }
+  const outline = roomOutline(spec);
+  outline.walls.forEach(identify);
+  if (!Array.isArray(spec.furniture ?? []) || !Array.isArray(outline.openings)) throw Error('Use arrays for furniture and openings.');
+  for (const f of spec.furniture ?? []) {
+    identify(f);
+    if (!point([f.x,f.z]) || !positive(f.width) || !positive(f.depth) ||
+        !Number.isFinite(f.rotation ?? 0) || !Number.isFinite(f.elevation ?? 0) ||
+        typeof f.type !== 'string' || !f.type || typeof (f.name ?? '') !== 'string')
+      throw Error('Check type, centre, dimensions, rotation and elevation for ' + f.id);
+  }
+  for (const o of outline.openings) {
+    identify(o);
+    const wall = outline.walls.find(w => w.id === o.wallId);
+    if (!wall || !positive(o.width) || !Number.isFinite(o.offset) || o.offset < 0 ||
+        o.offset + o.width > wallPathLength(wall) + 1e-8 || typeof o.type !== 'string')
+      throw Error('Check wall, type, offset and width for ' + o.id);
+  }
+  return outline;
+}
+
+// Restrict the one-axis control to the original, axis-aligned preset geometry.
+// Arbitrary edited plans still show every engine issue.
+const controls = [
+  ['island-1','sink-1','Island aisle',24,56,42,'kitchen_aisle'],
+  ['coffee-table-1','sofa-1','Coffee table reach',6,30,16,'coffee_reach'],
+  ['dresser-1','bed-1','Bed foot clearance',18,42,36,'primary_walkway'],
+];
+function quickControl() {
+  const index = preset.selectedIndex;
+  const [moving, fixed, label, min, max, goal, code] = controls[index];
+  const items = room.furniture ?? [];
+  if (room.plan || room.depth !== rooms[index].depth || room.width !== rooms[index].width ||
+      !rooms[index].furniture.every(original => {
+        const f = items.find(item => item.id === original.id);
+        return f && ['type','x','width','depth','rotation','elevation'].every(k => f[k] === original[k]) &&
+          (f.id === moving || f.z === original.z);
+      }) || items.length !== rooms[index].furniture.length) return null;
+  const item = items.find(f => f.id === moving), base = items.find(f => f.id === fixed);
+  const origin = base.z + (base.depth + item.depth) / 2;
+  return {item,base,origin,label,min,max,goal,code};
+}
+
+function adjust(inches) {
+  const {min,max,item,origin,code} = control;
+  const n = Math.max(min, Math.min(max, Math.round(inches)));
+  // The engine uses rounded metric boundaries (42 in = 1.067 m in the rules).
+  let distance = n * M_PER_IN;
+  if (code === 'kitchen_aisle' && n === 42) distance = limits.kitchenAisleM;
+  if (code === 'coffee_reach' && n === 12) distance = limits.coffeeReachMinM;
+  item.z = Number((origin + distance).toFixed(6));
+  refresh();
+}
+
+function witnesses(report) {
+  const lines = report.issues.map(i => ({segment:i.segment, distance:i.clearanceM, color:red}));
+  if (!control) return lines;
+  const {item,base,code} = control;
+  const targets = code === 'kitchen_aisle' ? room.furniture.filter(f =>
+    ['fridge','kitchen_sink','kitchen_counter','stove'].includes(f.type)) : [base];
+  for (const other of targets) {
+    if (report.issues.some(i => i.code === code && [i.fromId,i.toId].includes(other.id))) continue;
+    if (code === 'primary_walkway') {
+      const gap = gaps(base,[{kind:'piece',id:item.id,poly:corners(item)}]).find(g => g.side === 'front');
+      lines.push({segment:[gap.from,gap.to],distance:gap.distance,color:green});
+    } else {
+      lines.push({...nearest(corners(item),corners(other)),color:green});
+    }
+  }
+  return lines;
+}
+
+function svg(tag, attrs, parent = plan, text) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function draw(outline,report) {
+  plan.replaceChildren();
+  const paths = outline.walls.map(w => wallPath(w));
+  const points = paths.flat().concat(report.halos.flatMap(corners));
+  const xs = points.map(p=>p[0]), zs = points.map(p=>p[1]);
+  const x = Math.min(...xs), z = Math.min(...zs);
+  const w = Math.max(...xs)-x, h = Math.max(...zs)-z;
+  const u = Math.max(w,h)/500;
+  plan.setAttribute('viewBox',[x-65*u,z-58*u,w+120*u,h+100*u].join(' '));
+  function line(a,b,color,width=1,attrs={}) {
+    svg('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':width*u,...attrs});
+  }
+  function textAt(a,b,value,size,color=ink,parent=plan) {
+    return svg('text',{x:a,y:b,fill:color,'font-size':size*u,'font-weight':600,
+      'text-anchor':'middle','dominant-baseline':'central'},parent,value);
+  }
+  if (!outline.scanned) {
+    for (const [size,transform] of [[room.width,'translate(0 '+(-30*u)+')'],
+        [room.depth,'translate('+(-30*u)+' '+room.depth+') rotate(-90)']]) {
+      const g = svg('g',{transform,stroke:'#617991','stroke-width':u});
+      svg('path',{d:'M0 0H'+size+' M0 '+(-7*u)+'v'+(16*u)+' M'+size+' '+(-7*u)+'v'+(16*u)},g);
+      const t = textAt(size/2,0,+(size/M_PER_FT).toFixed(2)+' ft · '+size.toFixed(2)+' m',13,ink,g);
+      t.setAttribute('paint-order','stroke');
+      t.setAttribute('stroke','#fbfdff');
+      t.setAttribute('stroke-width',9*u);
+    }
+  }
+  for (const halo of report.halos) {
+    const d = halo.clearanceM;
+    if (d) svg('polygon',{points:corners({...halo,width:halo.width+2*d,depth:halo.depth+2*d}).join(' '),
+      stroke:blue,'stroke-width':1.4*u,'stroke-dasharray':[6*u,5*u],fill:blue,'fill-opacity':.045});
+  }
+  for (const path of paths) svg('polyline',{points:path.join(' '),stroke:ink,'stroke-width':9*u,
+    'stroke-linecap':'square',fill:'none'});
+  for (const o of outline.openings) {
+    const wall = outline.walls.find(w=>w.id===o.wallId);
+    const a = wallPoint(wall,o.offset), b = wallPoint(wall,o.offset+o.width);
+    svg('polyline',{points:wallPath(wall,o.offset,o.offset+o.width).join(' '),stroke:'white','stroke-width':11*u,fill:'none'});
+    if (o.type === 'door') {
+      const sign = !outline.scanned && ['wall-2','wall-3'].includes(wall.id) ? -1 : 1;
+      const tip = [a[0]-(b[1]-a[1])*sign,a[1]+(b[0]-a[0])*sign];
+      line(a,tip,ink,3);
+      svg('path',{d:'M'+tip+' A'+o.width+' '+o.width+' 0 0 '+(sign<0?1:0)+' '+b,stroke:ink,'stroke-width':u,fill:'none'});
+    } else line(a,b,'#168ac5',4);
+  }
+  for (const f of report.halos) {
+    const item = room.furniture.find(i=>i.id===f.id);
+    const active = item === control?.item;
+    const g = svg('g',{transform:'translate('+f.x+' '+f.z+') rotate('+(-f.rotation)+')',
+      ...(active ? {'data-move':'true'} : {})});
+    const color = active ? blue : ink;
+    const box = (a,b,width,height,r=0) => svg('rect',{x:a,y:b,width,height,rx:r,
+      stroke:color,'stroke-width':1.6*u,fill:active?'#dce8ff':'#f1f5fb'},g);
+    const W=f.width,D=f.depth;
+    box(-W/2,-D/2,W,D);
+    if (item.type==='kitchen_sink') box(-W*.32,-D*.36,W*.64,D*.72,.06);
+    if (item.type==='stove') {
+      for (const i of [-1,1]) for (const j of [-1,1])
+        svg('circle',{cx:i*W*.26,cy:j*D*.26,r:Math.min(W,D)*.16,fill:'none',stroke:ink,'stroke-width':u},g);
+    }
+    if (item.type==='bed') for (const i of [-.43,.03]) box(W*i,-D*.46,W*.40,D*.18,.05);
+    if (item.type==='sofa') box(-W*.48,-D*.45,W*.96,D*.2,.04);
+    if (item.type==='round_table') svg('circle',{r:Math.min(W,D)*.49,stroke:ink,'stroke-width':u,fill:'none'},g);
+    const title = item.name || item.id;
+    svg('title',{},g,title);
+    const name = ({fridge:'Fridge',kitchen_sink:'Sink',kitchen_counter:'Prep',stove:'Range',chair:'Seat',round_table:'Dining',coffee_table:'Coffee'})[item.type] || title;
+    const label = textAt(0,0,name,Math.min(15,W/u/(String(name).length*.68)),color,g);
+    label.setAttribute('transform','rotate('+ (Math.cos(f.rotation*Math.PI/180)<0?180:0) +')');
+    if (active) textAt(0,D*.29,'↕',18,blue,g);
+  }
+  const labels = [];
+  for (const {segment:[a,b],distance,color} of witnesses(report)) {
+    line(a,b,color,2.6,{'stroke-dasharray':[6*u,4*u]});
+    for (const p of [a,b]) svg('circle',{cx:p[0],cy:p[1],r:3.6*u,fill:color});
+    const cx=(a[0]+b[0])/2;
+    let cy=(a[1]+b[1])/2;
+    while (labels.some(([px,py])=>Math.abs(px-cx)<112*u && Math.abs(py-cy)<25*u)) cy+=26*u;
+    labels.push([cx,cy]);
+    svg('rect',{x:cx-53*u,y:cy-11*u,width:106*u,height:22*u,rx:4*u,fill:color});
+    textAt(cx,cy,formatInches(distance)+' · '+distance.toFixed(2)+' m',13,'white');
+  }
+}
+
+function renderReport(report) {
+  const errors = report.issues.filter(i => i.severity === 'error').length;
+  el('score').style.setProperty('--score',report.score+'%');
+  el('score').className = report.issueCount ? 'bad' : 'good';
+  el('number').textContent = report.score;
+  el('counts').replaceChildren();
+  for (const [count,name] of [[report.passedCount,'passed'],[errors,'errors'],[report.issueCount-errors,'warnings']]) {
+    const row = document.createElement('div');
+    const b = document.createElement('b');
+    b.textContent = count;
+    row.append(b,name);
+    el('counts').append(row);
+  }
+  el('summary').textContent = report.issueCount + ' of ' + (report.passedCount+report.issueCount) + ' checks flagged';
+  const body = el('issues');
+  body.replaceChildren();
+  if (!report.issueCount) {
+    const cell = body.insertRow().insertCell();
+    cell.colSpan = 5;
+    cell.className = 'good';
+    cell.textContent = 'All checks passed.';
+  }
+  for (const i of report.issues) {
+    const row = body.insertRow();
+    const status = row.insertCell();
+    status.className = 'bad';
+    status.textContent = i.severity.toUpperCase();
+    const rule = row.insertCell();
+    const pair = document.createElement('small');
+    pair.textContent = i.fromId+' → '+i.toId;
+    rule.append(i.title,pair);
+    rule.title = i.code+' · '+i.detail;
+    row.insertCell().textContent = length(i.clearanceM);
+    row.insertCell().textContent = i.code === 'overlap' ? 'No overlap' :
+      (i.code==='coffee_reach' && i.requiredM===limits.coffeeReachMaxM ? '≤ ' : '≥ ') + length(i.requiredM);
+    row.insertCell().textContent = i.segment.map(p=>'('+p.map(n=>n.toFixed(3)).join(', ')+')').join(' → ');
+  }
+}
+
+function refresh(write=true) {
+  const outline = validate(room);
+  const report = evaluateRoomErgonomics(room);
+  control = quickControl();
+  el('adjust').hidden = !control;
+  if (control) {
+    const {item,origin,label,min,max,goal} = control;
+    const distance = item.z-origin;
+    el('measure').textContent = label;
+    slider.min = min;
+    slider.max = max;
+    slider.value = distance/M_PER_IN;
+    el('value').textContent = formatInches(distance);
+    el('range').textContent = min+'″ – '+max+'″';
+    el('target').textContent = 'Set to '+goal+'″';
+    el('hint').textContent = 'Drag the blue fixture or use the slider. '+['Allow 42″ for one cook.','Aim for 14″–18″ of reach.','Leave 36″ at the foot of the bed.'][preset.selectedIndex];
+  }
+  draw(outline,report);
+  renderReport(report);
+  if (write) editor.value = JSON.stringify(room,null,2);
+  el('invalid').textContent = '';
+  editor.removeAttribute('aria-invalid');
+}
+
+function reset() {
+  room = structuredClone(rooms[preset.selectedIndex]);
+  refresh();
+}
+preset.onchange = el('reset').onclick = reset;
+slider.oninput = () => adjust(Number(slider.value));
+el('target').onclick = () => adjust(control.goal);
+editor.oninput = () => {
+  try {
+    room = JSON.parse(editor.value);
+    refresh(false);
+  } catch (err) {
+    editor.setAttribute('aria-invalid','true');
+    el('invalid').textContent = err.message;
+    control = null;
+    el('adjust').hidden = true;
+    plan.replaceChildren();
+    el('number').textContent = '–';
+    el('score').style.setProperty('--score','0%');
+    el('counts').textContent = el('summary').textContent = 'Invalid RoomSpec';
+    el('issues').replaceChildren();
+  }
+};
+function planZ(event) {
+  return new DOMPoint(event.clientX,event.clientY).matrixTransform(plan.getScreenCTM().inverse()).y;
+}
+plan.onpointerdown = e => {
+  if (!control || !e.target.closest('[data-move]')) return;
+  plan.setPointerCapture(e.pointerId);
+  drag = {id:e.pointerId,offset:planZ(e)-control.item.z};
+};
+plan.onpointermove = e => {
+  if (control && drag?.id === e.pointerId) adjust((planZ(e)-drag.offset-control.origin)/M_PER_IN);
+};
+plan.onlostpointercapture = () => { drag = null; };
+reset();
+</script>
+</body>
+</html>

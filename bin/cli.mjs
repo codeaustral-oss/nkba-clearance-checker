@@ -36,7 +36,8 @@ Examples:
   nkba-clearance-checker --example living --json
   nkba-clearance-checker ./examples/kitchen-island.json --fail-on-error
 
-Interactive 3D planner: https://roomrenovation.ai/3d-room-planner/`);
+Interactive checker: https://roomrenovation.ai/tools/nkba-clearance-checker/
+Spatial standards: https://roomrenovation.ai/standards/`);
 }
 
 function parseArgs(argv) {

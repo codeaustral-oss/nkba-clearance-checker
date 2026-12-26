@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "nkba-clearance-checker: Zero-dependency 2D convex-footprint NKBA/AIA room clearance and spatial ergonomics engine"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: MIT
+authors:
+  - family-names: Salazar
+    given-names: Gerardo
+    affiliation: CodeAustral LLC
+url: https://roomrenovation.ai/tools/nkba-clearance-checker/
+repository-code: https://github.com/codeaustral-oss/nkba-clearance-checker
+keywords:
+  - NKBA
+  - AIA
+  - interior design
+  - floor plan
+  - spatial geometry
+  - ergonomics
+  - CAD
+  - RoomPlan

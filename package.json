@@ -5,8 +5,11 @@
   "license": "MIT",
   "type": "module",
   "author": "CodeAustral LLC <hello@roomrenovation.ai> (https://roomrenovation.ai)",
-  "homepage": "https://roomrenovation.ai/3d-room-planner/",
-  "repository": "https://github.com/codeaustral-oss/nkba-clearance-checker",
+  "homepage": "https://roomrenovation.ai/tools/nkba-clearance-checker/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codeaustral-oss/nkba-clearance-checker.git"
+  },
   "bugs": "https://github.com/codeaustral-oss/nkba-clearance-checker/issues",
   "main": "./src/index.mjs",
   "types": "./types/index.d.ts",
@@ -25,7 +28,8 @@
     "bin/",
     "examples/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CITATION.cff"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs"
@@ -45,6 +49,16 @@
     "kitchen-design",
     "room-planner",
     "roomplan",
-    "lidar"
-  ]
+    "lidar",
+    "spatial-computing",
+    "3d-room-planner",
+    "home-renovation",
+    "cad",
+    "cli",
+    "javascript",
+    "roomrenovation"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
